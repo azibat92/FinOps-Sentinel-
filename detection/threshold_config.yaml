@@ -1,0 +1,32 @@
+# threshold_config.yaml
+# Configurable budget thresholds per AWS service (monthly USD).
+# Override Z_SCORE_THRESHOLD globally or per service.
+# These values are loaded by the anomaly detector and forecaster.
+
+global:
+  z_score_threshold: 2.5          # flag anomaly if |z| exceeds this
+  rolling_window_days: 30         # baseline window length
+  forecast_horizon_days: 30       # how many days to project forward
+
+# Per-service monthly budget thresholds (USD)
+# If 30-day projected spend exceeds this, a budget-trajectory alert fires
+service_budgets:
+  "Amazon EC2":        10000.0
+  "Amazon S3":         500.0
+  "Amazon RDS":        5000.0
+  "AWS Lambda":        200.0
+  "Amazon CloudFront": 1500.0
+  "Amazon DynamoDB":   1000.0
+  "AWS Glue":          2000.0
+  "Amazon Athena":     500.0
+  "Amazon SNS":        100.0
+  "AWS CloudWatch":    600.0
+
+# Alert suppression windows (ISO 8601 format)
+# Anomalies detected during these windows will not fire alerts
+# (useful for planned maintenance or migration events)
+suppression_windows: []
+  # Example:
+  # - start: "2024-06-01"
+  #   end: "2024-06-03"
+  #   reason: "Planned EC2 migration"

@@ -1,0 +1,46 @@
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+credentials
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+.venv/
+venv/
+env/
+
+# Database
+*.sql.backup
+*.dump
+pgdata/
+
+# Lambda build artefacts
+lambda_package/
+lambda_handler.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Streamlit cache
+.streamlit/
